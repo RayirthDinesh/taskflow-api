@@ -18,7 +18,7 @@ def create_task(payload: dict = Body(...)):
         "id": len(_tasks) + 1,
         "title": payload["title"],
         "priority": payload.get("priority", 3),
-        "due": payload.get("due"),
+        "due": payload["due"],
     }
     _tasks.append(task)
     return task
